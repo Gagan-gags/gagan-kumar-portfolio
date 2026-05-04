@@ -1,0 +1,24 @@
+{
+  "overview": "A stunning single-page portfolio for Gagan Kumar — Frontend Engineer with 8+ years of experience and skills in graphic design and photo editing. Features a dark modern aesthetic with animated sections, portfolio gallery, skills showcase, work timeline, and a direct contact section.",
+  "features": [
+    "Animated hero section with gradient background",
+    "Portfolio gallery with category filtering (Frontend, Graphic Design, Photo Editing)",
+    "Skills and experience timeline",
+    "About section with stats and badges",
+    "Contact form with validation and direct contact info",
+    "Smooth scroll navigation and fade-in animations",
+    "Fully responsive dark theme design"
+  ],
+  "category": "portfolio",
+  "tags": [
+    "portfolio",
+    "frontend",
+    "graphic-design",
+    "photo-editing",
+    "dark-theme",
+    "single-page",
+    "react",
+    "typescript"
+  ],
+  "last_updated": "2026-05-04T05:27:51.335Z"
+}

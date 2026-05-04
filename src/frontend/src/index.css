@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.99 0.005 260;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.45 0.22 280;
+    --primary-foreground: 0.98 0.01 280;
+
+    --secondary: 0.95 0.01 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.95 0.01 260;
+    --muted-foreground: 0.5 0.01 260;
+
+    --accent: 0.58 0.2 200;
+    --accent-foreground: 0.98 0.005 200;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.45 0.22 280;
+
+    --chart-1: 0.65 0.22 280;
+    --chart-2: 0.58 0.2 240;
+    --chart-3: 0.65 0.2 200;
+    --chart-4: 0.7 0.18 155;
+    --chart-5: 0.6 0.19 25;
+
+    --sidebar: 0.98 0.005 260;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.45 0.22 280;
+    --sidebar-primary-foreground: 0.98 0.01 280;
+    --sidebar-accent: 0.58 0.2 200;
+    --sidebar-accent-foreground: 0.15 0.01 200;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.45 0.22 280;
+  }
+
+  .dark {
+    --background: 0.14 0.015 280;
+    --foreground: 0.94 0.01 280;
+    --card: 0.185 0.018 280;
+    --card-foreground: 0.94 0.01 280;
+    --popover: 0.22 0.02 280;
+    --popover-foreground: 0.94 0.01 280;
+
+    --primary: 0.72 0.24 280;
+    --primary-foreground: 0.14 0.015 280;
+
+    --secondary: 0.22 0.02 280;
+    --secondary-foreground: 0.85 0.01 280;
+    --muted: 0.22 0.02 280;
+    --muted-foreground: 0.55 0.01 280;
+
+    --accent: 0.65 0.22 200;
+    --accent-foreground: 0.14 0.015 200;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.94 0.01 22;
+
+    --border: 0.28 0.02 280;
+    --input: 0.28 0.02 280;
+    --ring: 0.72 0.24 280;
+
+    --chart-1: 0.72 0.24 280;
+    --chart-2: 0.68 0.2 240;
+    --chart-3: 0.65 0.22 200;
+    --chart-4: 0.7 0.18 155;
+    --chart-5: 0.65 0.2 25;
+
+    --sidebar: 0.185 0.018 280;
+    --sidebar-foreground: 0.94 0.01 280;
+    --sidebar-primary: 0.72 0.24 280;
+    --sidebar-primary-foreground: 0.14 0.015 280;
+    --sidebar-accent: 0.65 0.22 200;
+    --sidebar-accent-foreground: 0.94 0.01 200;
+    --sidebar-border: 0.28 0.02 280;
+    --sidebar-ring: 0.72 0.24 280;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.24 280),
+      oklch(0.68 0.22 240),
+      oklch(0.65 0.22 200)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-button {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.24 280),
+      oklch(0.65 0.22 200)
+    );
+    color: oklch(0.14 0.015 280);
+  }
+
+  .gradient-button:hover {
+    filter: brightness(1.1);
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .surface-elevated {
+    background: oklch(0.185 0.018 280);
+    border: 1px solid oklch(0.28 0.02 280);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .surface-card {
+    background: oklch(0.185 0.018 280);
+    border: 1px solid oklch(0.28 0.02 280);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
